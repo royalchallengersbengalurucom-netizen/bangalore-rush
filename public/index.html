@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bangalore Rush: survive the Silk Board jam</title>
+<meta name="description" content="A free 3D endless runner set in Bengaluru traffic. Dodge buses, autos and cows, collect trash, earn Beli and upgrade your scooter.">
+<meta property="og:title" content="Bangalore Rush"><meta property="og:description" content="Survive the Silk Board jam in this free 3D browser game.">
+<meta property="og:image" content="img/play-desktop.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#14171c}
+a{text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.nl:hover{color:#ffffff}
+</style>
+<style>html{scroll-behavior:smooth}img{max-width:100%}</style>
+</head><body>
+<div style="background:#14171c;color:#f4efe6;font-family:'Inter',system-ui,sans-serif;font-size:17px;line-height:1.55">
+
+<!-- NAV -->
+<div style="max-width:1120px;margin:0 auto;padding:20px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+  <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;letter-spacing:-0.01em">Bangalore <span style="color:#ffd23f">Rush</span></div>
+  <div style="display:flex;flex-wrap:wrap;gap:22px;align-items:center;font-size:15px">
+    <a class="nl" href="#roads" style="color:#b9c1cc">The road</a>
+    <a class="nl" href="#how" style="color:#b9c1cc">How to play</a>
+    <a class="nl" href="#garage" style="color:#b9c1cc">Garage</a>
+    <a class="btn" href="play/" style="background:#ffd23f;color:#2b2000;font-weight:600;padding:11px 20px;border-radius:10px;min-height:20px">Play now</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<div style="background:linear-gradient(180deg,#14171c 0%,#2a2230 55%,#5a3a3a 100%);padding:48px 0 0">
+  <div style="max-width:1120px;margin:0 auto;padding:0 24px;display:flex;flex-direction:column;gap:28px;align-items:center;text-align:center">
+    <div style="font-size:14px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#ffb36b">A 3D endless runner, set in Bengaluru</div>
+    <h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:76px;line-height:1.02;letter-spacing:-0.025em;max-width:900px">Survive the Silk Board jam.</h1>
+    <p style="margin:0;max-width:640px;font-size:20px;color:#d6dbe3">Weave through three lanes of buses, autos, cabs and cows. Dodge the potholes and garbage heaps, grab the loose trash, and lean on the horn when it all closes in.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center">
+      <a class="btn" href="play/" style="background:#ffd23f;color:#2b2000;font-weight:600;font-size:18px;padding:15px 30px;border-radius:12px">Play now</a>
+      <a class="btn" href="#garage" style="background:#262c38;color:#f4efe6;font-weight:600;font-size:18px;padding:15px 30px;border-radius:12px;border:1px solid #3a4252">See the Garage</a>
+    </div>
+    <img src="img/play-desktop.jpg" alt="Gameplay: a scooter rider weaving through traffic between tall apartment blocks and a metro viaduct" style="width:100%;max-width:1000px;border-radius:18px 18px 0 0;display:block;margin-top:20px;box-shadow:0 -10px 60px rgba(255,159,28,0.18)">
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div style="max-width:1120px;margin:0 auto;padding:80px 24px 40px;display:flex;flex-wrap:wrap;gap:20px">
+  <div style="flex:1 1 300px;min-width:0;background:#1d222c;border-radius:16px;padding:28px">
+    <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:#ffb36b">01</div>
+    <h3 style="margin:8px 0 8px;font-family:'Space Grotesk',sans-serif;font-size:24px">Three lanes, real 3D</h3>
+    <p style="margin:0;color:#b9c1cc">A chase camera sits behind your scooter. Traffic streams toward you at golden hour, and the road keeps getting faster.</p>
+  </div>
+  <div style="flex:1 1 300px;min-width:0;background:#1d222c;border-radius:16px;padding:28px">
+    <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:#ffb36b">02</div>
+    <h3 style="margin:8px 0 8px;font-family:'Space Grotesk',sans-serif;font-size:24px">Trash pays</h3>
+    <p style="margin:0;color:#b9c1cc">Every bag you scoop up earns Beli (ß), the in-game currency. Chain pickups for a combo of up to 5x.</p>
+  </div>
+  <div style="flex:1 1 300px;min-width:0;background:#1d222c;border-radius:16px;padding:28px">
+    <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:#ffb36b">03</div>
+    <h3 style="margin:8px 0 8px;font-family:'Space Grotesk',sans-serif;font-size:24px">Honk your way out</h3>
+    <p style="margin:0;color:#b9c1cc">Press the horn to clear the vehicles ahead in your lane. It works about as well as it does in real life, so it needs a cooldown.</p>
+  </div>
+</div>
+
+<!-- ROAD -->
+<div id="roads" style="max-width:1120px;margin:0 auto;padding:60px 24px;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
+  <div style="flex:1 1 380px;min-width:0">
+    <h2 style="margin:0 0 12px;font-family:'Space Grotesk',sans-serif;font-size:42px;line-height:1.1;letter-spacing:-0.015em">What is on the road</h2>
+    <p style="margin:0;color:#b9c1cc">Every row of traffic has a gap, until the jam gets serious. The longer you survive, the more rows block all three lanes and force you to honk.</p>
+  </div>
+  <div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:0">
+    <div style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #2c3340"><b>BMTC bus</b><span style="color:#b9c1cc;text-align:right">Long, slow and wide</span></div>
+    <div style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #2c3340"><b>Autos and cabs</b><span style="color:#b9c1cc;text-align:right">Some swerve into your lane</span></div>
+    <div style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #2c3340"><b>Cows</b><span style="color:#b9c1cc;text-align:right">Stationary, unbothered</span></div>
+    <div style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #2c3340"><b>Potholes</b><span style="color:#b9c1cc;text-align:right">Honking does nothing</span></div>
+    <div style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #2c3340"><b>Garbage heaps and barricades</b><span style="color:#b9c1cc;text-align:right">Hit one and you lose a life</span></div>
+    <div style="display:flex;justify-content:space-between;gap:16px;padding:14px 0"><b style="color:#7ff5e8">Loose trash bags</b><span style="color:#b9c1cc;text-align:right">Grab them for points and Beli</span></div>
+  </div>
+</div>
+
+<!-- HOW -->
+<div id="how" style="background:#1a1e26;padding:80px 0">
+  <div style="max-width:1120px;margin:0 auto;padding:0 24px;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
+    <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:28px">
+      <h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:42px;line-height:1.1;letter-spacing:-0.015em">How to play</h2>
+      <div>
+        <h3 style="margin:0 0 4px;font-family:'Space Grotesk',sans-serif;font-size:22px;color:#ffd23f">Change lanes</h3>
+        <p style="margin:0;color:#b9c1cc">Use the arrow keys or A and D. On a phone, swipe or tap the left or right half of the screen.</p>
+      </div>
+      <div>
+        <h3 style="margin:0 0 4px;font-family:'Space Grotesk',sans-serif;font-size:22px;color:#ffd23f">Honk</h3>
+        <p style="margin:0;color:#b9c1cc">Press Space or the HONK button. Vehicles in your lane ahead get out of the way, and each one scores bonus points. Potholes stay put.</p>
+      </div>
+      <div>
+        <h3 style="margin:0 0 4px;font-family:'Space Grotesk',sans-serif;font-size:22px;color:#ffd23f">Keep the city clean</h3>
+        <p style="margin:0;color:#b9c1cc">You start with three lives. Every 10 bags of trash earns an extra life, up to a maximum of five.</p>
+      </div>
+    </div>
+    <div style="flex:1 1 300px;min-width:0;display:flex;justify-content:center">
+      <img src="img/play-mobile.jpg" alt="Phone-sized view of the game with a scooter in the middle lane" style="width:100%;max-width:300px;border-radius:26px;border:6px solid #2c3340;display:block">
+    </div>
+  </div>
+</div>
+
+<!-- GARAGE -->
+<div id="garage" style="max-width:1120px;margin:0 auto;padding:90px 24px 40px;display:flex;flex-direction:column;gap:40px">
+  <div style="max-width:720px">
+    <h2 style="margin:0 0 12px;font-family:'Space Grotesk',sans-serif;font-size:42px;line-height:1.1;letter-spacing:-0.015em">Spend your Beli (ß) in the Garage</h2>
+    <p style="margin:0;color:#b9c1cc">Preview every colour on a rotating 3D scooter before you buy. Then upgrade the three power-ups, each across three levels.</p>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:20px">
+    <img src="img/garage-skins.jpg" alt="The Garage showing bike colour categories above a rotating gold scooter" style="flex:1 1 440px;min-width:0;width:100%;max-width:100%;border-radius:14px;display:block;border:1px solid #2c3340">
+    <img src="img/garage-upgrades.jpg" alt="The Garage power-ups tab showing upgrade levels and prices" style="flex:1 1 440px;min-width:0;width:100%;max-width:100%;border-radius:14px;display:block;border:1px solid #2c3340">
+  </div>
+
+  <h3 style="margin:16px 0 0;font-family:'Space Grotesk',sans-serif;font-size:28px">Bike colours: three categories</h3>
+  <div style="display:flex;flex-wrap:wrap;gap:20px">
+    <div style="flex:1 1 300px;min-width:0;background:#1d222c;border-radius:16px;padding:24px">
+      <div style="display:flex;gap:8px;margin-bottom:14px"><span style="width:28px;height:28px;border-radius:50%;background:#d62828"></span><span style="width:28px;height:28px;border-radius:50%;background:#1f5fbf"></span><span style="width:28px;height:28px;border-radius:50%;background:#2e7d32"></span><span style="width:28px;height:28px;border-radius:50%;background:#232323;border:1px solid #555"></span></div>
+      <h4 style="margin:0 0 4px;font-family:'Space Grotesk',sans-serif;font-size:21px">Street Classics</h4>
+      <p style="margin:0;color:#b9c1cc">Signal Red is free. Royal Blue, Cubbon Green and Matte Black cost ß 40 to ß 60.</p>
+    </div>
+    <div style="flex:1 1 300px;min-width:0;background:#1d222c;border-radius:16px;padding:24px">
+      <div style="display:flex;gap:8px;margin-bottom:14px"><span style="width:28px;height:28px;border-radius:50%;background:#ff2e93"></span><span style="width:28px;height:28px;border-radius:50%;background:#9dff00"></span><span style="width:28px;height:28px;border-radius:50%;background:#00e5ff"></span><span style="width:28px;height:28px;border-radius:50%;background:#9b5cff"></span></div>
+      <h4 style="margin:0 0 4px;font-family:'Space Grotesk',sans-serif;font-size:21px">Neon Glow</h4>
+      <p style="margin:0;color:#b9c1cc">Hot Pink, Toxic Lime, Electric Cyan and Ultra Violet, ß 150 each. They glow.</p>
+    </div>
+    <div style="flex:1 1 300px;min-width:0;background:#1d222c;border-radius:16px;padding:24px">
+      <div style="display:flex;gap:8px;margin-bottom:14px"><span style="width:28px;height:28px;border-radius:50%;background:#ffc400"></span><span style="width:28px;height:28px;border-radius:50%;background:#dde5ee"></span><span style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#f33,#fc3,#3c6,#39f,#a5f)"></span></div>
+      <h4 style="margin:0 0 4px;font-family:'Space Grotesk',sans-serif;font-size:21px">Royal Rides</h4>
+      <p style="margin:0;color:#b9c1cc">Mysore Gold and Chrome at ß 400, and an animated Rainbow at ß 600.</p>
+    </div>
+  </div>
+
+  <h3 style="margin:16px 0 0;font-family:'Space Grotesk',sans-serif;font-size:28px">Power-ups: levels 1 to 3</h3>
+  <div style="overflow-x:auto">
+    <div style="min-width:640px;background:#1d222c;border-radius:16px;padding:8px 24px">
+      <div style="display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #2c3340;color:#9aa4b2;font-size:14px;font-weight:600"><span style="flex:2.2">Power-up</span><span style="flex:1">Base</span><span style="flex:1">Lv 1</span><span style="flex:1">Lv 2</span><span style="flex:1">Lv 3</span></div>
+      <div style="display:flex;gap:12px;padding:16px 0;border-bottom:1px solid #2c3340;align-items:center"><span style="flex:2.2"><b>Quick Honk</b><br><span style="color:#b9c1cc;font-size:15px">Shorter wait between honks</span></span><span style="flex:1">7 s</span><span style="flex:1">5.5 s</span><span style="flex:1">4 s</span><span style="flex:1">2.5 s</span></div>
+      <div style="display:flex;gap:12px;padding:16px 0;border-bottom:1px solid #2c3340;align-items:center"><span style="flex:2.2"><b>Loud Horn</b><br><span style="color:#b9c1cc;font-size:15px">Honk clears vehicles further ahead</span></span><span style="flex:1">48 m</span><span style="flex:1">65 m</span><span style="flex:1">85 m</span><span style="flex:1">110 m</span></div>
+      <div style="display:flex;gap:12px;padding:16px 0;align-items:center"><span style="flex:2.2"><b>Pothole Survivor</b><br><span style="color:#b9c1cc;font-size:15px">Potholes you can survive each round</span></span><span style="flex:1">0</span><span style="flex:1">1</span><span style="flex:1">2</span><span style="flex:1">3</span></div>
+    </div>
+  </div>
+  <p style="margin:0;color:#9aa4b2;font-size:15px">Upgrade prices: ß 120 / 300 / 600 for Quick Honk and Loud Horn, and ß 150 / 350 / 700 for Pothole Survivor.</p>
+</div>
+
+<!-- MUSIC + ACCOUNTS -->
+<div style="max-width:1120px;margin:0 auto;padding:60px 24px;display:flex;flex-wrap:wrap;gap:20px">
+  <div style="flex:1 1 440px;min-width:0;background:#1d222c;border-radius:16px;padding:30px">
+    <h3 style="margin:0 0 8px;font-family:'Space Grotesk',sans-serif;font-size:26px">Music that keeps up</h3>
+    <p style="margin:0;color:#b9c1cc">A looping chiptune tune in an Indian-style five-note scale plays throughout, and it speeds up as you do. Horns, chimes and crashes have their own sounds. Mute music and effects separately at any time.</p>
+  </div>
+  <div style="flex:1 1 440px;min-width:0;background:#1d222c;border-radius:16px;padding:30px">
+    <h3 style="margin:0 0 8px;font-family:'Space Grotesk',sans-serif;font-size:26px">Your own account</h3>
+    <p style="margin:0;color:#b9c1cc">Sign up with a username and password. No Google, no third parties. Your Beli, skins, upgrades and best score are saved online, so they follow you to any phone or computer.</p>
+  </div>
+</div>
+
+<!-- CTA -->
+<div style="background:linear-gradient(180deg,#14171c,#3a2a2a);padding:90px 24px;text-align:center">
+  <div style="max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:22px;align-items:center">
+    <h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:52px;line-height:1.08;letter-spacing:-0.02em">Ready for the jam?</h2>
+    <p style="margin:0;font-size:19px;color:#d6dbe3">Create an account, grab some trash and see how far you get before the next bus.</p>
+    <a class="btn" href="play/" style="background:#ffd23f;color:#2b2000;font-weight:600;font-size:19px;padding:16px 36px;border-radius:12px">Play Bangalore Rush</a>
+  </div>
+</div>
+
+<div style="padding:28px 24px;text-align:center;color:#9aa4b2;font-size:14px;background:#14171c">Bangalore Rush is a fan-made browser game. Made with Claude.</div>
+
+</div>
+</body></html>
