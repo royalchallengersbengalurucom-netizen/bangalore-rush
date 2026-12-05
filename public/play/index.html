@@ -111,7 +111,7 @@
 <div id="shop" class="hide">
   <div id="shopTop"><b>🏍️ Garage</b><span id="shopW"></span></div>
   <div id="shopPanel">
-    <div id="tabs"><button data-t="skins" class="on">Bike colours</button><button data-t="ups">Power-ups</button></div>
+    <div id="tabs"><button data-t="bikes">Bikes</button><button data-t="skins">Colours</button><button data-t="ups">Power-ups</button></div>
     <div id="shopBody"></div>
     <button id="shopBack">Back</button>
   </div>
@@ -195,17 +195,60 @@ const PRLEN=252;
 /* ---------- models ---------- */
 const bikeMat=new THREE.MeshLambertMaterial({color:0xd62828});
 function bxm(g,w,h,d,m,x,y,z){const o=new THREE.Mesh(BG,m);o.scale.set(w,h,d);o.position.set(x,y,z);g.add(o);return o}
-function mkPlayer(){const g=new THREE.Group();
+const _up=new THREE.Vector3(0,1,0);
+function limb(g,a,b,rad,m){const d=new THREE.Vector3(b[0]-a[0],b[1]-a[1],b[2]-a[2]),len=d.length(),o=new THREE.Mesh(CG,m);
+ o.scale.set(rad,len,rad);o.position.set((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);o.quaternion.setFromUnitVectors(_up,d.normalize());g.add(o);return o}
+const SKINT=0xb87a4b,SHIRT=0x1fb5a6,JEANS=0x2a3b5c,HAIRC=0x17120e;
+function mkRider(g,o){
+ const sk=mat(SKINT),sh=mat(SHIRT),jn=mat(JEANS),sy=o.seatY,sz=o.seatZ,ln=o.lean;
+ blob(g,SG,.27,.17,.22,JEANS,0,sy+.05,sz);
+ const sho=[0,sy+.72,sz-ln];
+ limb(g,[0,sy+.05,sz],sho,.23,sh);
+ blob(g,SG,.3,.13,.2,SHIRT,0,sho[1]-.02,sho[2]);
+ limb(g,[0,sho[1],sho[2]],[0,sho[1]+.15,sho[2]-.04],.07,sk);
+ const hy=sho[1]+.31,hz=sho[2]-.06;
+ blob(g,SG,.18,.21,.19,SKINT,0,hy,hz);
+ blob(g,SG,.2,.2,.21,HAIRC,0,hy+.05,hz+.03);
+ blob(g,SG,.17,.16,.13,HAIRC,0,hy-.01,hz+.11);
+ blob(g,SG,.045,.095,.12,HAIRC,.175,hy+.03,hz+.03);blob(g,SG,.045,.095,.12,HAIRC,-.175,hy+.03,hz+.03);
+ blob(g,SG,.03,.045,.03,SKINT,.19,hy-.03,hz-.01);blob(g,SG,.03,.045,.03,SKINT,-.19,hy-.03,hz-.01);
+ for(const s2 of[-1,1]){
+  const S=[s2*.28,sho[1]-.02,sho[2]],E=[s2*.4,sho[1]-.28,sho[2]-.18],H=[s2*(o.hw||.4),o.handleY,o.handleZ];
+  limb(g,S,E,.075,sh);limb(g,E,H,.062,sk);blob(g,SG,.07,.07,.07,SKINT,H[0],H[1],H[2]);blob(g,SG,.088,.088,.088,SHIRT,S[0],S[1],S[2]);
+  const P=[s2*.14,sy+.02,sz],K=[s2*.27,sy-.02+(o.kneeUp||0),sz-.42],A=[s2*.24,o.footY+.1,o.footZ];
+  limb(g,P,K,.105,jn);limb(g,K,A,.082,jn);blob(g,SG,.1,.1,.1,JEANS,K[0],K[1],K[2]);
+  bx(g,.15,.1,.32,0xeeeeee,s2*.24,o.footY,o.footZ-.06);
+ }
+ bx(g,.62,.56,.42,0xff7a00,0,sy+.5,sz+.3-ln*.4);bx(g,.64,.07,.44,0xe66a00,0,sy+.8,sz+.3-ln*.4);
+}
+function mkBikeStd(g){
  wheel(g,.38,.16,0,.38,.75);wheel(g,.38,.16,0,.38,-.75);
  bxm(g,.42,.2,1.7,bikeMat,0,.62,0);bxm(g,.66,.5,.95,bikeMat,0,.7,.38);bxm(g,.6,.75,.14,bikeMat,0,.95,-.8);
- bx(g,.5,.12,.5,0x222222,0,.98,.15);
- bx(g,.14,.7,.14,0x999999,0,.85,-.72);bx(g,.95,.08,.08,0x222222,0,1.22,-.7);
- bx(g,.17,.6,.2,0x2a3b5c,-.17,.9,-.02);bx(g,.17,.6,.2,0x2a3b5c,.17,.9,-.02);
- bx(g,.55,.75,.35,0x1fb5a6,0,1.35,.15);
- bx(g,.7,.7,.5,0xff7a00,0,1.45,.55);
- bx(g,.12,.12,.55,0x1fb5a6,-.33,1.3,-.12);bx(g,.12,.12,.55,0x1fb5a6,.33,1.3,-.12);
- blob(g,SG,.27,.27,.27,0xffd23f,0,1.95,.12);
- bx(g,.3,.1,.05,0xff2222,0,.68,.88,0xaa0000);return g}
+ bx(g,.5,.12,.5,0x222222,0,.98,.2);bx(g,.14,.7,.14,0x999999,0,.85,-.72);bx(g,.95,.08,.08,0x222222,0,1.22,-.7);
+ bx(g,.3,.1,.05,0xff2222,0,.68,.88,0xaa0000);
+ mkRider(g,{seatY:.95,seatZ:.2,lean:.12,handleY:1.22,handleZ:-.7,footY:.68,footZ:-.25})}
+function mkBikeElectric(g){
+ const gr=mat(0x9a9a9a);
+ wheel(g,.42,.17,0,.42,.85);wheel(g,.42,.17,0,.42,-.85);
+ bxm(g,.34,.3,.95,bikeMat,0,.8,-.2);bxm(g,.3,.2,.75,bikeMat,0,.95,.5);
+ bx(g,.3,.32,.6,0x1b2128,0,.55,.05);bx(g,.32,.05,.5,0x2ee6d6,0,.62,.05,0x1a8f84);
+ bx(g,.3,.1,.8,0x1a1a1a,0,1.0,.3);bxm(g,.22,.04,.55,bikeMat,0,.92,-.92);bxm(g,.2,.04,.5,bikeMat,0,.92,.95);
+ limb(g,[-.1,.42,-.85],[-.13,1.15,-.68],.035,gr);limb(g,[.1,.42,-.85],[.13,1.15,-.68],.035,gr);
+ bx(g,.9,.06,.06,0x222222,0,1.2,-.7);bx(g,.2,.16,.1,0xfff4c0,0,1.05,-.82,0x998800);
+ bx(g,.34,.06,.05,0xff2020,0,1.0,.9,0xaa0000);bx(g,.12,.12,.12,0x2ee6d6,0,.42,.85,0x1a8f84);
+ mkRider(g,{seatY:1.08,seatZ:.3,lean:.28,handleY:1.2,handleZ:-.7,footY:.52,footZ:.05})}
+function mkBikeHigh(g){
+ const gr=mat(0xc9a227);
+ wheel(g,.52,.2,0,.52,.95);wheel(g,.52,.2,0,.52,-.95);
+ bxm(g,.38,.42,.85,bikeMat,0,.95,-.05);bxm(g,.3,.28,.5,bikeMat,0,1.22,-.35);bx(g,.3,.1,.95,0x1a1a1a,0,1.2,.45);
+ bxm(g,.26,.05,.8,bikeMat,0,1.05,1.12);bxm(g,.26,.05,.6,bikeMat,0,1.25,-1.0);
+ limb(g,[-.12,.52,-.95],[-.2,1.55,-.75],.045,gr);limb(g,[.12,.52,-.95],[.2,1.55,-.75],.045,gr);
+ bx(g,1.0,.06,.06,0x222222,0,1.6,-.75);
+ limb(g,[.24,.55,.1],[.26,1.0,1.15],.06,mat(0xb0b0b0));limb(g,[0,.6,.75],[0,1.0,.55],.05,mat(0xd4a017));
+ bx(g,.3,.28,.04,0xf5f5f5,0,1.0,1.55);bx(g,.16,.12,.05,0x111111,0,1.0,1.58);bx(g,.16,.06,.05,0xff2020,0,1.13,1.53,0xaa0000);
+ mkRider(g,{seatY:1.22,seatZ:.45,lean:.15,handleY:1.6,handleZ:-.75,hw:.5,footY:.62,footZ:.25,kneeUp:.1})}
+function mkPlayer(id){const g=new THREE.Group();
+ (id==='electric'?mkBikeElectric:id==='high'?mkBikeHigh:mkBikeStd)(g);return g}
 function mkBus(){const g=new THREE.Group();
  bx(g,2.6,2.9,9,0x1d5fa8,0,2.1,0);bx(g,2.62,.45,9.02,0xf2f2f2,0,1.3,0);bx(g,2.64,.85,7.6,0x0d1b2a,0,2.8,-.3);
  bx(g,2.2,1.0,.05,0x0d1b2a,0,2.75,4.52);bx(g,2.7,.15,9.1,0xe0e0e0,0,3.62,0);bx(g,.9,.3,.05,0xffb000,0,3.35,4.53,0x553300);
@@ -254,7 +297,9 @@ const DEFS=[
 const DTOT=DEFS.reduce((a,d)=>a+d.w,0);
 function wpick(){let r=Math.random()*DTOT;for(const d of DEFS){if((r-=d.w)<0)return d}return DEFS[0]}
 
-const player=mkPlayer();scene.add(player);
+let player=null;
+function setBike(id){const pos=player?player.position.clone():null,rot=player?player.rotation.clone():null;if(player)scene.remove(player);player=mkPlayer(id);scene.add(player);if(pos){player.position.copy(pos);player.rotation.copy(rot)}}
+setBike('std');
 const ring=new THREE.Mesh(new THREE.RingGeometry(.85,1,40),new THREE.MeshBasicMaterial({color:0xffd23f,transparent:true,opacity:0,side:THREE.DoubleSide,fog:false}));
 ring.visible=false;scene.add(ring);
 
@@ -265,7 +310,7 @@ let best=0;
 const QUIPS=['Namma Metro delayed again','Silk Board junction: 47 min','"Just 5 mins away" - every cab','Left indicator, turns right','Sir, one-way sir!','ORR is a parking lot','Pothole has a postcode now'];
 const mem={};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return k in mem?mem[k]:null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}}};
-const defaultSave=()=>({beli:0,owned:['red'],skin:'red',up:{cd:0,rng:0,pot:0},best:0});
+const defaultSave=()=>({beli:0,owned:['red'],skin:'red',bikes:['std'],bike:'std',up:{cd:0,rng:0,pot:0},best:0});
 let save=defaultSave(),user=null;
 const INTRO=$('sub').textContent;
 function getUsers(){try{return JSON.parse(store.get('blrUsers')||'{}')||{}}catch(e){return{}}}
@@ -301,6 +346,11 @@ const SKINS=[
  {id:'gold',cat:'royal',name:'Mysore Gold',price:400,c:0xffc400,em:0x4a3800},
  {id:'chrome',cat:'royal',name:'Chrome',price:400,c:0xdde5ee,em:0x3a424c},
  {id:'rainbow',cat:'royal',name:'Rainbow',price:600,c:0xff4444,special:'rainbow'}];
+const BIKES=[
+ {id:'std',name:'City Scooter',price:0,desc:'The classic Bengaluru ride. No perks.',perk:{},tag:'Free'},
+ {id:'electric',name:'Electric Bike',price:400,desc:'Silent and quick on the horn.',perk:{cd:.5},tag:'Honk wait -0.5 s'},
+ {id:'high',name:'High Bike',price:600,desc:'Tall dirt-bike suspension rides over trouble.',perk:{pot:1},tag:'+1 pothole survived'}];
+const perk=()=>(BIKES.find(b=>b.id===save.bike)||BIKES[0]).perk;
 const UPS=[
  {id:'cd',icon:'⏱️',name:'Quick Honk',desc:'Shorter wait between honks',vals:[7,5.5,4,2.5],fmt:v=>v+'s wait',cost:[120,300,600]},
  {id:'rng',icon:'📢',name:'Loud Horn',desc:'Honk clears vehicles further ahead',vals:[48,65,85,110],fmt:v=>v+' m range',cost:[120,300,600]},
@@ -310,15 +360,20 @@ let curSkin=SKINS[0];
 function applySkin(id){curSkin=SKINS.find(k=>k.id===id)||SKINS[0];bikeMat.color.setHex(curSkin.c);bikeMat.emissive.setHex(curSkin.em||0)}
 applySkin(save.skin);
 
-let inShop=false,shopTab='skins',previewId=null;
+let inShop=false,shopTab='bikes',previewId=null,previewBike='std';
 function refreshOv(){$('wallet').textContent='ß '+save.beli+' in your wallet'}
-function openShop(){inShop=true;$('hud').classList.add('hide');previewId=save.skin;ov.classList.add('hide');$('shop').classList.remove('hide');renderShop()}
-function closeShop(){inShop=false;$('hud').classList.remove('hide');applySkin(save.skin);$('shop').classList.add('hide');ov.classList.remove('hide');refreshOv()}
+function openShop(){inShop=true;$('hud').classList.add('hide');previewId=save.skin;previewBike=save.bike;setBike(shopTab==='bikes'?previewBike:save.bike);ov.classList.add('hide');$('shop').classList.remove('hide');renderShop()}
+function closeShop(){inShop=false;$('hud').classList.remove('hide');applySkin(save.skin);setBike(save.bike);$('shop').classList.add('hide');ov.classList.remove('hide');refreshOv()}
 function renderShop(){
  $('shopW').textContent='ß '+save.beli;
  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===shopTab));
  let h='';
- if(shopTab==='skins'){
+ if(shopTab==='bikes'){
+  h+='<h3>Choose your ride<small>perks apply while equipped</small></h3>';
+  for(const b of BIKES){const own=save.bikes.includes(b.id),eq=save.bike===b.id;
+   const btn=eq?'<button class="b on" disabled>Equipped</button>':own?'<button class="b" data-a="bequip" data-id="'+b.id+'">Equip</button>':'<button class="b buy" data-a="bbuy" data-id="'+b.id+'"'+(save.beli<b.price?' disabled':'')+'>Buy · ß '+b.price+'</button>';
+   h+='<div class="card up'+(previewBike===b.id?' sel':'')+'" data-a="bprev" data-id="'+b.id+'" style="cursor:pointer"><div class="uh"><div><b>'+b.name+'</b><small>'+b.desc+'</small></div><span class="pips">'+b.tag+'</span></div>'+btn+'</div>'}
+ }else if(shopTab==='skins'){
   for(const cat of SKCATS){h+='<h3>'+cat.name+'<small>'+cat.tag+'</small></h3><div class="grid">';
    for(const k of SKINS.filter(x=>x.cat===cat.id)){
     const own=save.owned.includes(k.id),eq=save.skin===k.id;
@@ -327,6 +382,7 @@ function renderShop(){
     h+='<div class="card'+(previewId===k.id?' sel':'')+'" data-a="prev" data-id="'+k.id+'"><i class="sw" style="background:'+sw+'"></i><span class="nm">'+k.name+'</span>'+btn+'</div>'}
    h+='</div>'}
  }else{
+  const pk=perk();if(pk.cd||pk.pot)h+='<div class="uv" style="margin:4px 0 10px;color:#7ff5e8">Your '+(BIKES.find(b=>b.id===save.bike).name)+' adds: '+(pk.cd?'honk wait -'+pk.cd+' s':'')+(pk.pot?'+'+pk.pot+' pothole survived':'')+'</div>';
   for(const u of UPS){const lvl=save.up[u.id]||0,max=lvl>=3;
    h+='<div class="card up"><div class="uh"><span class="ic">'+u.icon+'</span><div><b>'+u.name+'</b><small>'+u.desc+'</small></div><span class="pips">Lv '+lvl+' '+'●'.repeat(lvl)+'○'.repeat(3-lvl)+'</span></div>'
     +'<div class="uv">Now: <b>'+u.fmt(u.vals[lvl])+'</b>'+(max?'':' → Lv '+(lvl+1)+': <b>'+u.fmt(u.vals[lvl+1])+'</b>')+'</div>'
@@ -336,14 +392,17 @@ function renderShop(){
 }
 $('shopBody').addEventListener('click',e=>{
  const t=e.target.closest('[data-a]');if(!t||t.disabled)return;
- const a=t.dataset.a,id=t.dataset.id;sfx(a==='buy'||a==='up'?'buy':'click');
- if(a==='prev'){previewId=id;applySkin(id)}
+ const a=t.dataset.a,id=t.dataset.id;sfx(a==='buy'||a==='up'||a==='bbuy'?'buy':'click');
+ if(a==='bprev'){previewBike=id;setBike(id)}
+ else if(a==='bequip'){save.bike=id;previewBike=id;setBike(id);persist()}
+ else if(a==='bbuy'){const k=BIKES.find(x=>x.id===id);if(save.beli>=k.price&&!save.bikes.includes(id)){save.beli-=k.price;save.bikes.push(id);save.bike=id;previewBike=id;setBike(id);persist()}}
+ else if(a==='prev'){previewId=id;applySkin(id)}
  else if(a==='equip'){save.skin=id;previewId=id;applySkin(id);persist()}
  else if(a==='buy'){const k=SKINS.find(x=>x.id===id);if(save.beli>=k.price&&!save.owned.includes(id)){save.beli-=k.price;save.owned.push(id);save.skin=id;previewId=id;applySkin(id);persist()}}
  else if(a==='up'){const u=UPS.find(x=>x.id===id),l=save.up[id]||0;if(l<3&&save.beli>=u.cost[l]){save.beli-=u.cost[l];save.up[id]=l+1;persist()}}
  renderShop();
 });
-document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>{shopTab=b.dataset.t;renderShop()}));
+document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>{shopTab=b.dataset.t;setBike(shopTab==='bikes'?previewBike:save.bike);renderShop()}));
 $('shopBack').addEventListener('click',closeShop);
 $('garage').addEventListener('click',openShop);
 
@@ -351,7 +410,7 @@ let st;
 function reset(){
  if(st)for(const e of st.ents)scene.remove(e.mesh);
  if(st)for(const p of st.pops)p.el.remove();
- st={run:false,over:false,t:0,speed:34,dist:0,score:0,lives:3,bags:0,combo:0,lane:1,px:0,ents:[],spawn:0,inv:0,honkCd:0,honkFx:0,msgT:0,shake:0,flash:0,pops:[],pot:upv('pot'),earned:0,honkR:48};
+ st={run:false,over:false,t:0,speed:34,dist:0,score:0,lives:3,bags:0,combo:0,lane:1,px:0,ents:[],spawn:0,inv:0,honkCd:0,honkFx:0,msgT:0,shake:0,flash:0,pops:[],pot:upv('pot')+(perk().pot||0),earned:0,honkR:48};
 }
 function say(m){$('msg').textContent=m;st.msgT=2.2}
 function pop(txt,pos){const el=document.createElement('div');el.className='pop';el.textContent=txt;document.body.appendChild(el);st.pops.push({el,pos:pos.clone(),t:.8})}
@@ -368,7 +427,7 @@ function spawnRow(){
 }
 function honk(){
  if(!st.run||st.honkCd>0)return;
- sfx('honk');const R=upv('rng');st.honkCd=upv('cd');st.honkFx=.4;st.honkR=R;let n=0;
+ sfx('honk');const R=upv('rng');st.honkCd=Math.max(1,upv('cd')-(perk().cd||0));st.honkFx=.4;st.honkR=R;let n=0;
  for(const e of st.ents){if(e.k==='haz'&&!e.flat&&e.lane===st.lane&&e.fade===undefined&&e.z<-3&&e.z>-R){e.fade=.3;n++;pop('💨',new THREE.Vector3(e.x,2,e.z))}}
  st.score+=n*15;
  say(n?n+' vehicle'+(n>1?'s':'')+' moved! (miracle)':'Honked at nothing. Classic.');
@@ -518,7 +577,9 @@ audioUI();
 function loadSave(raw){save=Object.assign(defaultSave(),raw||{});save.up=Object.assign({cd:0,rng:0,pot:0},save.up||{});
  if(!Array.isArray(save.owned))save.owned=[];if(!save.owned.includes('red'))save.owned.unshift('red');
  if(!SKINS.some(k=>k.id===save.skin))save.skin='red';
- best=save.best||0;applySkin(save.skin)}
+ if(!Array.isArray(save.bikes))save.bikes=[];if(!save.bikes.includes('std'))save.bikes.unshift('std');
+ if(!BIKES.some(b=>b.id===save.bike)||!save.bikes.includes(save.bike))save.bike='std';
+ best=save.best||0;applySkin(save.skin);setBike(save.bike)}
 function enterGame(key,recIn){
  const rec=recIn||getUsers()[key];if(!rec)return false;
  user=key;dirty=false;loadSave(rec.save);
