@@ -17,9 +17,9 @@
   #msg{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#ffd23f;font-weight:700;padding:6px 14px;border-radius:14px;font-size:15px;opacity:0;pointer-events:none;white-space:nowrap;transition:opacity .2s}
   #flash{position:fixed;inset:0;background:#f33;opacity:0;pointer-events:none}
   .pop{position:fixed;left:0;top:0;font-weight:800;font-size:24px;color:#ffd23f;text-shadow:0 2px 3px #000;pointer-events:none;will-change:transform}
-  #honk{position:fixed;right:14px;bottom:18px;width:80px;height:80px;border-radius:50%;border:3px solid #ffd23f;background:#ff9f1c;color:#222;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 4px 0 #b36b00;z-index:2}
+  #honk{position:fixed;right:16px;bottom:110px;width:112px;height:112px;border-radius:50%;border:4px solid #ffd23f;background:#ff9f1c;color:#222;font-weight:800;font-size:17px;line-height:1.2;cursor:pointer;box-shadow:0 4px 0 #b36b00;z-index:2}
   #honk:active{transform:translateY(3px);box-shadow:0 1px 0 #b36b00}
-  #honk[disabled]{filter:grayscale(.8);opacity:.65}
+  #honk[disabled]{filter:grayscale(.8);opacity:.8;font-size:38px}
   #ov{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(10,12,16,.72);text-align:center;padding:24px;box-sizing:border-box;z-index:3}
   #ov h1{margin:0 0 6px;font-size:32px;line-height:1.1;color:#ffd23f}
   #ov p{margin:6px 0;font-size:14px;color:#dfe5ec;max-width:320px}
@@ -284,9 +284,9 @@ function mkCow(){const g=new THREE.Group();
  bx(g,.08,.3,.08,0xeeeeee,-.25,2.1,-1.1);bx(g,.08,.3,.08,0xeeeeee,.25,2.1,-1.1);bx(g,.08,.9,.08,0x6b4226,0,1.2,1.05);
  for(const z of[-.7,.7])for(const x of[-.35,.35])bx(g,.18,.95,.18,0xd9d2c4,x,.48,z);return g}
 function mkPot(){const g=new THREE.Group();
- const a=new THREE.Mesh(new THREE.CircleGeometry(1,18),mat(0x0b0b0b));a.rotation.x=-Math.PI/2;a.scale.set(1.15,.9,1);a.position.y=.03;g.add(a);
- const b=new THREE.Mesh(new THREE.CircleGeometry(.7,14),mat(0x1b2a3a));b.rotation.x=-Math.PI/2;b.scale.set(1,.8,1);b.position.y=.04;g.add(b);
- const r=new THREE.Mesh(new THREE.RingGeometry(1.05,1.4,18),mat(0x8a8a8a));r.rotation.x=-Math.PI/2;r.scale.set(1.1,.9,1);r.position.y=.025;g.add(r);
+ const a=new THREE.Mesh(new THREE.CircleGeometry(1,18),mat(0xff1a1a,0xcc0000));a.rotation.x=-Math.PI/2;a.scale.set(1.15,.9,1);a.position.y=.03;g.add(a);
+ const b=new THREE.Mesh(new THREE.CircleGeometry(.7,14),mat(0x4a0000,0x330000));b.rotation.x=-Math.PI/2;b.scale.set(1,.8,1);b.position.y=.04;g.add(b);
+ const r=new THREE.Mesh(new THREE.RingGeometry(1.05,1.5,18),mat(0xffffff,0x888888));r.rotation.x=-Math.PI/2;r.scale.set(1.1,.9,1);r.position.y=.025;g.add(r);
  return g}
 function mkHeap(){const g=new THREE.Group();
  bx(g,1.0,1.1,.8,0x2f7d32,-.65,.55,.25);bx(g,1.04,.12,.84,0x1d5a20,-.65,1.15,.25);
@@ -298,7 +298,7 @@ function mkBar(){const g=new THREE.Group();
  for(let i=0;i<6;i++)bx(g,.43,.4,.12,i%2?0xffffff:0xd62828,-1.08+i*.43,1.0,0);
  blob(g,SG,.14,.14,.14,0xffcc00,1.2,1.4,0,0xaa8800);return g}
 const BAGC=[0x2ec4b6,0xff6b9d,0xffd23f];
-const haloMat=new THREE.MeshBasicMaterial({color:0x7ff5e8,transparent:true,opacity:.55,side:THREE.DoubleSide});
+const haloMat=new THREE.MeshBasicMaterial({color:0x39ff7a,transparent:true,opacity:.55,side:THREE.DoubleSide});
 function mkBag(){const g=new THREE.Group(),c=rnd(BAGC);
  const m=new THREE.Mesh(IG,mat(c,(c>>1)&0x7f7f7f));m.scale.set(.45,.5,.45);g.add(m);bx(g,.16,.2,.16,c,0,.5,0,(c>>1)&0x7f7f7f);
  return g}
