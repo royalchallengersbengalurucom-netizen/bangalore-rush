@@ -3,7 +3,8 @@ import { randomBytes, scrypt as _scrypt, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
 
 const scrypt = promisify(_scrypt);
-export const BIKE_IDS = ["std","electric","high"];
+export const BIKE_IDS = ["std","electric","high","loud"];
+export const BAG_IDS = ["swiggy","blinkit","bigbasket","zepto","amazon"];
 export const SKIN_IDS = ["red","blue","green","black","pink","lime","cyan","violet","gold","chrome","rainbow"];
 const NAME_RE = /^[A-Za-z0-9_]{3,16}$/;
 const MIN = 60000, DAY = 86400000;
@@ -20,12 +21,16 @@ export function cleanSave(s) {
   if (Array.isArray(s.owned)) for (const id of s.owned) if (SKIN_IDS.includes(id) && !owned.includes(id)) owned.push(id);
   const bikes = ["std"];
   if (Array.isArray(s.bikes)) for (const id of s.bikes) if (BIKE_IDS.includes(id) && !bikes.includes(id)) bikes.push(id);
+  const bags = ["swiggy"];
+  if (Array.isArray(s.bags)) for (const id of s.bags) if (BAG_IDS.includes(id) && !bags.includes(id)) bags.push(id);
   return {
     beli: int(s.beli, 0, 1e9),
     owned,
     skin: owned.includes(s.skin) ? s.skin : "red",
     bikes,
     bike: bikes.includes(s.bike) ? s.bike : "std",
+    bags,
+    bag: bags.includes(s.bag) ? s.bag : "swiggy",
     up: { cd: int(up.cd, 0, 3), rng: int(up.rng, 0, 3), pot: int(up.pot, 0, 3) },
     best: int(s.best, 0, 1e9),
   };
